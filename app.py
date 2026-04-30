@@ -379,16 +379,13 @@ elif page == "👥 About Us":
                     <a href="https://garimaagw01.wixsite.com/garima_portfolio" target="_blank">🌐 Website</a>
         </div>""", unsafe_allow_html=True)
 
-    with t2:
-        st.markdown("""<div class="team-card">
-            <div style="font-size:3rem">👨‍🎨</div>
-            <h3 style="margin:0.5rem 0 0.2rem">Team Member 2</h3>
-            <p style="color:#4a90d9;font-weight:600;margin:0">UI / UX Developer</p>
-            <hr style="margin:0.8rem 0">
-            <p style="color:#666;font-size:0.9rem">Streamlit interface, chart visualisations, and user experience.</p>
-            <a href="#" target="_blank">🔗 GitHub</a> &nbsp;
-            <a href="#" target="_blank">💼 LinkedIn</a>
-        </div>""", unsafe_allow_html=True)
+    # with t2:
+    #     st.markdown("""<div class="team-card">
+    #         <div style="font-size:3rem">📊</div>
+    #         <h3 style="margin:0.5rem 0 0.2rem">Data Source</h3>
+    #         <hr style="margin:0.8rem 0">
+    #         <a href="https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction/data" target="_blank">🔗 GitHub</a> &nbsp;
+    #     </div>""", unsafe_allow_html=True)
 
     # with t3:
     #     st.markdown("""<div class="team-card">
@@ -401,9 +398,10 @@ elif page == "👥 About Us":
     #         <a href="#" target="_blank">💼 LinkedIn</a>
     #     </div>""", unsafe_allow_html=True)
 
+    
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("### 📊 Project Stats")
-    s1, s2, s3, s4 = st.columns(4)
+    s1, s2, s3, s4, s5 = st.columns(5)
     with s1:
         st.markdown('<div class="metric-card"><b style="color:#4a90d9">Dataset</b><br><span style="font-size:1.5rem;font-weight:700">5,630</span><br><small>customer records</small></div>', unsafe_allow_html=True)
     with s2:
@@ -412,6 +410,8 @@ elif page == "👥 About Us":
         st.markdown('<div class="metric-card"><b style="color:#4a90d9">Accuracy</b><br><span style="font-size:1.5rem;font-weight:700">98.6%</span><br><small>model accuracy</small></div>', unsafe_allow_html=True)
     with s4:
         st.markdown('<div class="metric-card"><b style="color:#4a90d9">ROC-AUC</b><br><span style="font-size:1.5rem;font-weight:700">99.9%</span><br><small>model score</small></div>', unsafe_allow_html=True)
+    with s5:
+        st.markdown('<div class="metric-card"><b style="color:#4a90d9">Data Source</b><br><a href="https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction/data" target="_blank" style="font-size:1.1rem;font-weight:700;text-decoration:none;">🔗 View Dataset</a><br><small>Kaggle dataset</small></div>', unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("### 📬 Get In Touch")
