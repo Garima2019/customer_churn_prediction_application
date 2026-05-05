@@ -87,9 +87,10 @@ with st.sidebar:
     )
     st.markdown("---")
     st.markdown("**Model Info**")
-    st.markdown("🤖 Random Forest")
-    st.markdown("✅ Accuracy: **98.6%**")
-    st.markdown("📈 ROC-AUC: **99.9%**")
+    st.markdown("🤖 Random Forest (class-balanced)")
+    st.markdown("✅ F1 (churn): **~0.93**")
+    st.markdown("📈 ROC-AUC: **~0.98**")
+    st.markdown("<small>5-fold CV · imbalance-corrected</small>", unsafe_allow_html=True)
     st.markdown("---")
     st.markdown("<small>© 2024 Churn Predictor</small>", unsafe_allow_html=True)
 
@@ -258,10 +259,11 @@ elif page == "📖 Documentation":
 
     st.markdown("### 🎯 Project Overview")
     st.markdown("""<div class="info-box">
-    This application uses a <b>Random Forest Classifier</b> trained on an E-Commerce customer dataset
+    This application uses a <b>class-balanced Random Forest Classifier</b> trained on an E-Commerce customer dataset
     to predict whether a customer is likely to <b>churn</b> (leave the platform) or <b>stay</b>.
     The model analyses 18 customer attributes across demographics, behaviour, and transaction history
-    to generate a real-time churn probability score.
+    to generate a real-time churn probability score. The model was selected via <b>5-fold stratified cross-validation</b>
+    against XGBoost and Logistic Regression baselines, with class imbalance (~83/17 split) explicitly corrected.
     </div>""", unsafe_allow_html=True)
 
     st.markdown("### 🛠️ Tech Stack")
@@ -308,9 +310,9 @@ customer_churn_prediction/
     st.markdown("### 🧠 Model Details")
     mc1, mc2 = st.columns(2)
     with mc1:
-        st.markdown("""| Property | Value |\n|---|---|\n| Algorithm | Random Forest |\n| Trees | 200 |\n| Train/Test Split | 80% / 20% |\n| Random State | 42 |""")
+        st.markdown("""| Property | Value |\n|---|---|\n| Algorithm | Random Forest (balanced) |\n| Trees | 200 |\n| Imbalance handling | class_weight='balanced' |\n| Validation | 5-fold stratified CV |\n| Train/Test Split | 80% / 20% |\n| Random State | 42 |""")
     with mc2:
-        st.markdown("""| Metric | Score |\n|---|---|\n| Accuracy | **98.6%** |\n| ROC-AUC | **99.9%** |\n| Top Feature | Tenure |\n| Dataset Size | 5,630 rows |""")
+        st.markdown("""| Metric | Score |\n|---|---|\n| Accuracy | ~96% |\n| ROC-AUC (CV) | **~0.98** |\n| F1 – Churn class | **~0.93** |\n| Top Feature | Tenure |\n| Dataset Size | 5,630 rows |""")
 
     st.markdown("### 📋 Input Features")
     with st.expander("Click to see all 18 input features"):
@@ -407,9 +409,9 @@ elif page == "👥 About Us":
     with s2:
         st.markdown('<div class="metric-card"><b style="color:#4a90d9">Features</b><br><span style="font-size:1.5rem;font-weight:700">18</span><br><small>input variables</small></div>', unsafe_allow_html=True)
     with s3:
-        st.markdown('<div class="metric-card"><b style="color:#4a90d9">Accuracy</b><br><span style="font-size:1.5rem;font-weight:700">98.6%</span><br><small>model accuracy</small></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><b style="color:#4a90d9">F1 Score</b><br><span style="font-size:1.5rem;font-weight:700">~0.93</span><br><small>churn class (CV)</small></div>', unsafe_allow_html=True)
     with s4:
-        st.markdown('<div class="metric-card"><b style="color:#4a90d9">ROC-AUC</b><br><span style="font-size:1.5rem;font-weight:700">99.9%</span><br><small>model score</small></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><b style="color:#4a90d9">ROC-AUC</b><br><span style="font-size:1.5rem;font-weight:700">~0.98</span><br><small>5-fold CV score</small></div>', unsafe_allow_html=True)
     with s5:
         st.markdown('<div class="metric-card"><b style="color:#4a90d9">Data Source</b><br><a href="https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction/data" target="_blank" style="font-size:1.1rem;font-weight:700;text-decoration:none;">🔗 View Dataset</a><br><small>Kaggle dataset</small></div>', unsafe_allow_html=True)
 
